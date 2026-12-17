@@ -1,0 +1,7 @@
+# Fichiers compilés
+bin/
+out/
+*.class
+
+# Réglages locaux d'Eclipse
+.metadata/
