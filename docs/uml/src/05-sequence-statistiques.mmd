@@ -1,0 +1,36 @@
+---
+title: Séquence 4 — L'administrateur suit l'occupation (scénario 5.4)
+---
+sequenceDiagram
+    autonumber
+    actor A as Administrateur
+    participant M as :Main (menu)
+    participant G as :GestionReservations
+    participant ST as :StockageTableau
+    participant RS as :Ressource
+
+    A->>+M: « Statistiques d'occupation » : période, type de ressource
+    M->>+G: afficherOccupation(debutPeriode, finPeriode, type) (BF-44)
+    G->>+ST: lister()
+    ST-->>-G: Reservation[]
+
+    loop pour chaque ressource du type demandé
+        G->>+RS: getNom()
+        RS-->>-G: nom
+        G->>G: heures = somme des heures VALIDEE / EN_COURS / TERMINEE sur la période
+        G->>G: taux = heures / heures ouvrables de la période × 100
+        G-->>M: ligne : nom, heures réservées, taux
+    end
+    G-->>-M: fin du tableau
+    M-->>A: afficher le tableau d'occupation
+
+    opt l'administrateur veut le détail
+        A->>M: « Historique » + filtre (utilisateur, ressource ou période)
+        M->>+G: afficherHistorique(filtre) (BF-43)
+        G->>+ST: lister()
+        ST-->>-G: Reservation[]
+        G->>G: garder les réservations qui correspondent au filtre
+        G-->>-M: réservations filtrées
+        M-->>A: afficher l'historique
+    end
+    deactivate M
