@@ -1,0 +1,74 @@
+---
+title: Séquence 3 — Un étudiant emprunte puis rend du matériel (scénario 5.3)
+---
+sequenceDiagram
+    autonumber
+    actor E as Étudiant
+    actor A as Administrateur
+    actor T as Technicien
+    participant M as :Main (menu)
+    participant G as :GestionReservations
+    participant MA as :Materiel
+    participant U as :Utilisateur (étudiant)
+    participant EM as :Emprunt
+
+    rect rgba(200, 220, 255, 0.25)
+    Note over E,EM: 1. Demande
+    E->>+M: « Emprunter du matériel » : matériel, date de sortie, date de retour prévue, motif
+    M->>+G: demanderEmprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
+    G->>+U: estSuspendu(jour) (RG-10)
+    U-->>-G: false
+    G->>G: compter les emprunts actifs de u : 1 maximum (RG-05)
+    G->>+MA: estReservablePar(u) : état = DISPONIBLE (RG-08)
+    MA-->>-G: true
+    G->>G: estLibre(demande) sur les dates demandées (RG-01)
+    G->>EM: «create» new Emprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
+    Note over EM: statut = EN_ATTENTE
+    G-->>-M: true
+    M-->>-E: « Demande en attente »
+    Note over E,EM: Si une règle n'est pas respectée : même refus que dans la séquence 1
+    end
+
+    rect rgba(200, 255, 210, 0.25)
+    Note over E,EM: 2. Validation
+    A->>+M: valider la demande
+    M->>+G: valider(emprunt, admin)
+    G->>EM: setStatut(VALIDEE)
+    G-->>-M: true
+    M-->>-A: « Demande traitée »
+    end
+
+    rect rgba(255, 240, 200, 0.35)
+    Note over E,EM: 3. Remise du matériel
+    T->>+M: « Enregistrer une sortie »
+    M->>+G: enregistrerSortie(emprunt, technicien) (BF-31)
+    G->>EM: setStatut(EN_COURS) (RG-09)
+    G->>MA: changerEtat(PRETE)
+    G-->>-M: true
+    M-->>-T: « Sortie enregistrée »
+    opt la date de retour prévue est dépassée
+        G->>+EM: estEnRetard(aujourdhui)
+        EM-->>-G: true
+        G->>EM: setStatut(EN_RETARD) (RG-09, visible dans BF-34)
+    end
+    end
+
+    rect rgba(255, 215, 215, 0.25)
+    Note over E,EM: 4. Retour du matériel
+    T->>+M: « Enregistrer un retour » + état du matériel
+    M->>+G: enregistrerRetour(emprunt, technicien, etatRetour) (BF-32)
+    G->>EM: enregistrerRetour(aujourdhui, etatRetour)
+    G->>EM: setStatut(TERMINEE)
+    opt l'emprunt était en retard
+        G->>+U: ajouterRetard()
+        Note over U: au 3e retard : suspendu 7 jours (RG-10)
+        U-->>-G: nbRetards
+    end
+    alt matériel abîmé
+        G->>MA: changerEtat(EN_PANNE) (BF-33)
+    else matériel en bon état
+        G->>MA: changerEtat(DISPONIBLE)
+    end
+    G-->>-M: true
+    M-->>-T: « Retour enregistré »
+    end

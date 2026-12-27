@@ -1,0 +1,37 @@
+---
+title: Séquence 2 — Un enseignant réserve une salle pour un TP, sur plusieurs semaines (scénario 5.2)
+---
+sequenceDiagram
+    autonumber
+    actor EN as Enseignant
+    participant M as :Main (menu)
+    participant G as :GestionReservations
+    participant ST as :StockageTableau
+    participant R as :Reservation
+
+    EN->>+M: choisir « Nouvelle réservation »
+    EN->>M: salle, jour, début, fin, motif, nbSemaines
+    M->>+G: reserverRepetee(u, salle, jour, debut, fin, nbSemaines)
+    G->>G: confirmees = 0, conflits = 0
+
+    loop pour chaque semaine i de 0 à nbSemaines - 1
+        G->>G: jour_i = jour + 7 × i
+        G->>G: chercherErreur(u, salle, jour_i, debut, fin, effectif)
+        G->>R: «create» new Reservation(u, salle, jour_i, debut, fin, effectif)
+        G->>+ST: lister()
+        ST-->>-G: Reservation[]
+        G->>G: estLibre(demande) (RG-01)
+        alt salle libre et règles respectées
+            G->>R: setStatut(VALIDEE) (RG-06 : enseignant validé directement)
+            G->>+ST: ajouter(demande)
+            ST-->>-G: true
+            G->>G: confirmees++
+        else créneau déjà réservé
+            G->>G: conflits++, garder jour_i dans la liste des conflits
+        end
+    end
+
+    G-->>-M: résultat : semaines confirmées et semaines en conflit
+    M-->>-EN: afficher les confirmations et les conflits
+
+    Note over EN,ST: Si nbSemaines = 1, la boucle ne tourne qu'une fois :<br/>c'est une réservation simple (BF-20). La répétition est le «extend» BF-21.

@@ -1,0 +1,61 @@
+---
+title: Séquence 1 — Un étudiant réserve une salle (scénario 5.1)
+---
+sequenceDiagram
+    autonumber
+    actor E as Étudiant
+    participant M as :Main (menu)
+    participant G as :GestionReservations
+    participant S as :Salle
+    participant ST as :StockageTableau
+    participant R as :Reservation
+    actor A as Administrateur
+
+    E->>+M: choisir « Nouvelle réservation »
+    M-->>E: demander salle, jour, début, fin, effectif, motif
+    E->>M: saisir les informations
+    M->>+G: reserver(u, salle, jour, debut, fin, effectif)
+
+    Note over G: chercherErreur()
+    G->>G: jourValide(jour), creneauValide(debut, fin) (RG-02, RG-03, RG-04)
+    G->>G: verifierEtudiant(u) : suspension, 2 réservations max (RG-05, RG-10)
+    G->>+S: estReservablePar(u) (RG-08)
+    S-->>-G: true / false
+    G->>+S: getCapacite() (RG-13)
+    S-->>-G: capacité
+
+    alt une règle n'est pas respectée
+        G-->>M: false + dernierMessage = raison
+        M-->>E: afficher la raison du refus
+    else règles respectées
+        G->>R: «create» new Reservation(u, salle, jour, debut, fin, effectif)
+        G->>+ST: lister()
+        ST-->>-G: Reservation[]
+        G->>G: estLibre(demande) : chevauche() sur chaque réservation active (RG-01)
+        alt créneau déjà occupé
+            G-->>M: false + « Créneau déjà occupé »
+            M-->>E: afficher la raison du refus
+        else créneau libre
+            Note over R: statut = EN_ATTENTE (RG-06)
+            G->>+ST: ajouter(demande)
+            ST-->>-G: true
+            G-->>-M: true + « Réservation créée (EN_ATTENTE) »
+            M-->>-E: afficher « Demande en attente »
+        end
+    end
+
+    A->>+M: « Valider / refuser une demande »
+    M->>+G: afficherEnAttente()
+    G-->>-M: liste des demandes
+    A->>M: choisir la demande + V ou R
+    alt Valider
+        M->>+G: valider(r, admin)
+        G->>R: setStatut(VALIDEE)
+    else Refuser
+        M->>G: refuser(r, admin, motif)
+        G->>R: setStatut(REFUSEE)
+    end
+    G->>G: notifier(étudiant, décision) (BF-12)
+    G-->>-M: true
+    M-->>-A: « Demande traitée »
+    G--)E: message dans l'application : décision

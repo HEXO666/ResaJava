@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1310" viewBox="0 0 1450 1310" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#333" stroke-width="1.4"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="250" y="130" width="900" height="1155" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="262" y="152" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" dominant-baseline="central">Système ResaLab</text>
+<g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="680" cy="25" r="10" fill="#fff"/><path d="M680 35V63M662 45H698M680 63L666 85M680 63L694 85"/></g>
+<text x="735" y="25" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" dominant-baseline="central">Utilisateur</text>
+<g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="135" cy="450" r="10" fill="#fff"/><path d="M135 460V488M117 470H153M135 488L121 510M135 488L149 510"/></g>
+<text x="135" y="528" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" dominant-baseline="central">Étudiant</text>
+<g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="135" cy="840" r="10" fill="#fff"/><path d="M135 850V878M117 860H153M135 878L121 900M135 878L149 900"/></g>
+<text x="135" y="918" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" dominant-baseline="central">Enseignant</text>
+<g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="1255" cy="525" r="10" fill="#fff"/><path d="M1255 535V563M1237 545H1273M1255 563L1241 585M1255 563L1269 585"/></g>
+<text x="1280" y="570" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" dominant-baseline="central">Technicien matériel</text>
+<g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="1255" cy="1005" r="10" fill="#fff"/><path d="M1255 1015V1043M1237 1025H1273M1255 1043L1241 1065M1255 1043L1269 1065"/></g>
+<text x="1280" y="1060" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" dominant-baseline="central">Administrateur</text>
+<ellipse cx="360" cy="215" rx="82" ry="32" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="360" y="206.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Se connecter /</text>
+<text x="360" y="223.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">se déconnecter</text>
+<ellipse cx="535" cy="215" rx="82" ry="32" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="535" y="206.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Consulter les</text>
+<text x="535" y="223.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">disponibilités</text>
+<ellipse cx="710" cy="215" rx="82" ry="32" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="710" y="206.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Rechercher une</text>
+<text x="710" y="223.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">ressource</text>
+<ellipse cx="885" cy="215" rx="82" ry="32" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="885" y="206.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Consulter ses</text>
+<text x="885" y="223.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">réservations</text>
+<ellipse cx="1060" cy="215" rx="82" ry="32" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1060" y="206.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Annuler une</text>
+<text x="1060" y="223.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">réservation</text>
+<ellipse cx="400" cy="410" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="400" y="401.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Demander une</text>
+<text x="400" y="418.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">réservation de salle</text>
+<ellipse cx="400" cy="500" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="400" y="491.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Demander un emprunt</text>
+<text x="400" y="508.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">de matériel</text>
+<ellipse cx="400" cy="590" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="400" y="590.0" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Recevoir la décision</text>
+<ellipse cx="700" cy="650" rx="100" ry="30" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="700" y="641.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Vérifier disponibilité</text>
+<text x="700" y="658.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">et règles</text>
+<ellipse cx="400" cy="770" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="400" y="761.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Réserver du matériel</text>
+<text x="400" y="778.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">pour une séance</text>
+<ellipse cx="400" cy="880" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="400" y="871.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Réserver une salle</text>
+<text x="400" y="888.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">pour un cours / TP</text>
+<ellipse cx="700" cy="880" rx="100" ry="30" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="700" y="871.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Faire une réservation</text>
+<text x="700" y="888.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">répétée</text>
+<ellipse cx="1000" cy="390" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="381.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Gérer l'inventaire</text>
+<text x="1000" y="398.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">du matériel</text>
+<ellipse cx="1000" cy="470" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="461.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Enregistrer la remise</text>
+<text x="1000" y="478.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">du matériel</text>
+<ellipse cx="1000" cy="550" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="541.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Enregistrer le retour</text>
+<text x="1000" y="558.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">du matériel</text>
+<ellipse cx="1000" cy="630" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="621.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Déclarer une panne /</text>
+<text x="1000" y="638.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">maintenance</text>
+<ellipse cx="1000" cy="710" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="701.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Lister les prêts</text>
+<text x="1000" y="718.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">en retard</text>
+<ellipse cx="1000" cy="830" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="821.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Gérer les comptes</text>
+<text x="1000" y="838.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">utilisateurs</text>
+<ellipse cx="1000" cy="910" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="910.0" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Gérer les salles</text>
+<ellipse cx="1000" cy="990" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="981.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Valider / refuser</text>
+<text x="1000" y="998.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">une demande</text>
+<ellipse cx="1000" cy="1070" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="1061.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Consulter</text>
+<text x="1000" y="1078.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">l'historique</text>
+<ellipse cx="1000" cy="1150" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="1141.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Consulter le taux</text>
+<text x="1000" y="1158.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">d'occupation</text>
+<ellipse cx="1000" cy="1230" rx="100" ry="30" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="1000" y="1221.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">Lever une</text>
+<text x="1000" y="1238.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" dominant-baseline="central">suspension</text>
+<path d="M135 430V45H646" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M117 860H60V45H135" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M1255 505V45H714" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M1273 1025H1430V45H1255" fill="none" stroke="#333" stroke-width="1.2"/>
+<polygon points="662,45 646,37 646,53" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<polygon points="698,45 714,37 714,53" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<line x1="680.0" y1="88.0" x2="360.0" y2="183.0" stroke="#333" stroke-width="1.2"/>
+<line x1="680.0" y1="88.0" x2="535.0" y2="183.0" stroke="#333" stroke-width="1.2"/>
+<line x1="680.0" y1="88.0" x2="710.0" y2="183.0" stroke="#333" stroke-width="1.2"/>
+<line x1="680.0" y1="88.0" x2="885.0" y2="183.0" stroke="#333" stroke-width="1.2"/>
+<line x1="680.0" y1="88.0" x2="1060.0" y2="183.0" stroke="#333" stroke-width="1.2"/>
+<line x1="155.0" y1="470.0" x2="300.0" y2="410.0" stroke="#333" stroke-width="1.2"/>
+<line x1="155.0" y1="470.0" x2="300.0" y2="500.0" stroke="#333" stroke-width="1.2"/>
+<line x1="155.0" y1="470.0" x2="300.0" y2="590.0" stroke="#333" stroke-width="1.2"/>
+<line x1="155.0" y1="860.0" x2="300.0" y2="770.0" stroke="#333" stroke-width="1.2"/>
+<line x1="155.0" y1="860.0" x2="300.0" y2="880.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="545.0" x2="1100.0" y2="390.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="545.0" x2="1100.0" y2="470.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="545.0" x2="1100.0" y2="550.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="545.0" x2="1100.0" y2="630.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="545.0" x2="1100.0" y2="710.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="1025.0" x2="1100.0" y2="830.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="1025.0" x2="1100.0" y2="910.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="1025.0" x2="1100.0" y2="990.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="1025.0" x2="1100.0" y2="1070.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="1025.0" x2="1100.0" y2="1150.0" stroke="#333" stroke-width="1.2"/>
+<line x1="1235.0" y1="1025.0" x2="1100.0" y2="1230.0" stroke="#333" stroke-width="1.2"/>
+<line x1="500.0" y1="410.0" x2="700.0" y2="620.0" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="610.0" y="503.0" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="central">«include»</text>
+<line x1="500.0" y1="500.0" x2="600.0" y2="650.0" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="562.0" y="575.0" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="central">«include»</text>
+<line x1="500.0" y1="770.0" x2="655.3" y2="676.8" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="517.6393202250022" y="711.4164078649987" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="central">«include»</text>
+<line x1="400.0" y1="850.0" x2="700.0" y2="680.0" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="570.0" y="773.0" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" dominant-baseline="central">«include»</text>
+<line x1="600.0" y1="880.0" x2="500.0" y2="880.0" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="550.0" y="866.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" dominant-baseline="central">«extend»</text>
+</svg>
