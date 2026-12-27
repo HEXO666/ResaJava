@@ -1,0 +1,206 @@
+---
+title: ResaLab — Diagramme de classes
+---
+classDiagram
+    direction TB
+
+    class Main {
+        -sc : Scanner$
+        -gestion : GestionReservations$
+        +main(args : String[])$ void
+        -afficherMenu(u : Utilisateur)$ void
+        -connexion()$ Utilisateur
+        -nouvelleReservation(u : Utilisateur)$ void
+        -traiterDemande(admin : Utilisateur)$ void
+        -lireEntier(message : String)$ int
+        -lireTexte(message : String)$ String
+    }
+
+    class GestionReservations {
+        +HEURE_MIN : int = 8$
+        +HEURE_MAX : int = 19$
+        +DUREE_MAX_ETUDIANT : int = 4$
+        +MAX_ACTIVES_ETUDIANT : int = 2$
+        +MAX_EMPRUNTS_ETUDIANT : int = 1$
+        +JOURS_AVANCE_MAX : int = 14$
+        -stockage : StockageReservations
+        -ressources : Ressource[]
+        -nbRessources : int
+        -utilisateurs : Utilisateur[]
+        -nbUtilisateurs : int
+        -notifications : Notification[]
+        -nbNotifications : int
+        -dernierMessage : String
+        +ajouterRessource(r : Ressource) boolean
+        +ajouterUtilisateur(u : Utilisateur) boolean
+        +trouverRessource(id : int) Ressource
+        +trouverUtilisateur(id : int) Utilisateur
+        +jourValide(jour : String) boolean
+        +creneauValide(debut : int, fin : int) boolean
+        +estLibre(demande : Reservation) boolean
+        -chercherErreur(u, r, jour, debut, fin, effectif) String
+        +reserver(u, r, jour, debut, fin, effectif) boolean
+        +reserverRepetee(u, salle, jour, debut, fin, nbSemaines) int
+        +demanderEmprunt(u, m, dateSortie, dateRetourPrevue, motif) boolean
+        +valider(r : Reservation, admin : Utilisateur) boolean
+        +refuser(r : Reservation, admin : Utilisateur, motif : String) boolean
+        +annuler(r : Reservation, u : Utilisateur) boolean
+        +enregistrerSortie(e : Emprunt, technicien : Utilisateur) boolean
+        +enregistrerRetour(e : Emprunt, technicien : Utilisateur, etat : String) boolean
+        +listerRetards(jour : String) void
+        +refuserDemandesExpirees(jour : String) void
+        +afficherOccupation(debut : String, fin : String, type : String) void
+        +afficherHistorique(filtre : String) void
+        +rechercher(nomRessource : String) void
+        +rechercher(jour : String, heure : int) void
+        -notifier(u : Utilisateur, message : String) void
+    }
+
+    class StockageReservations {
+        <<interface>>
+        +ajouter(r : Reservation) boolean
+        +trouver(id : int) Reservation
+        +lister() Reservation[]
+        +taille() int
+    }
+
+    class StockageTableau {
+        +MAX : int = 100$
+        -reservations : Reservation[]
+        -nb : int
+        +ajouter(r : Reservation) boolean
+        +trouver(id : int) Reservation
+        +lister() Reservation[]
+        +taille() int
+    }
+
+    class Utilisateur {
+        +ETUDIANT : String$
+        +ENSEIGNANT : String$
+        +TECHNICIEN : String$
+        +ADMIN : String$
+        +RETARDS_AVANT_SUSPENSION : int = 3$
+        +JOURS_SUSPENSION : int = 7$
+        -compteur : int$
+        -id : int
+        -nom : String
+        -email : String
+        -motDePasse : String
+        -role : String
+        -actif : boolean
+        -nbRetards : int
+        -finSuspension : String
+        +seConnecter(email : String, motDePasse : String) boolean
+        +estAdmin() boolean
+        +estSuspendu(jour : String) boolean
+        +ajouterRetard() int
+        +leverSuspension() void
+        +afficher() void
+    }
+
+    class Ressource {
+        <<abstract>>
+        -compteur : int$
+        -id : int
+        -nom : String
+        -localisation : String
+        -active : boolean
+        +getId() int
+        +getNom() String
+        +isActive() boolean
+        +setActive(active : boolean) void
+        +estReservablePar(u : Utilisateur)* boolean
+        +afficher()* void
+    }
+
+    class Salle {
+        +COURS : String$
+        +LABO_INFO : String$
+        +LABO_RESEAU : String$
+        +AMPHI : String$
+        -capacite : int
+        -nbPostes : int
+        -videoprojecteur : boolean
+        -type : String
+        +Salle(nom, localisation, capacite)
+        +Salle(nom, localisation, capacite, type)
+        +getCapacite() int
+        +estReservablePar(u : Utilisateur) boolean
+        +afficher() void
+    }
+
+    class Materiel {
+        +DISPONIBLE : String$
+        +PRETE : String$
+        +EN_PANNE : String$
+        +EN_MAINTENANCE : String$
+        -categorie : String
+        -numeroSerie : String
+        -etat : String
+        +changerEtat(etat : String) void
+        +estReservablePar(u : Utilisateur) boolean
+        +afficher() void
+    }
+
+    class Reservation {
+        +EN_ATTENTE : String$
+        +VALIDEE : String$
+        +REFUSEE : String$
+        +ANNULEE : String$
+        +EN_COURS : String$
+        +TERMINEE : String$
+        -compteur : int$
+        -id : int
+        -utilisateur : Utilisateur
+        -ressource : Ressource
+        -jour : String
+        -heureDebut : int
+        -heureFin : int
+        -effectif : int
+        -motif : String
+        -motifRefus : String
+        -statut : String
+        +getStatut() String
+        +setStatut(statut : String) void
+        +estActive() boolean
+        +chevauche(autre : Reservation) boolean
+        +afficher() void
+    }
+
+    class Emprunt {
+        +EN_RETARD : String$
+        -dateRetourPrevue : String
+        -dateRetourEffective : String
+        -etatRetour : String
+        -technicien : Utilisateur
+        +estEnRetard(jour : String) boolean
+        +enregistrerRetour(jour : String, etat : String) void
+        +afficher() void
+    }
+
+    class Notification {
+        -compteur : int$
+        -id : int
+        -destinataire : Utilisateur
+        -message : String
+        -lue : boolean
+        +marquerLue() void
+        +afficher() void
+    }
+
+    Main ..> GestionReservations : utilise
+    GestionReservations --> "1" StockageReservations : stockage
+    StockageReservations <|.. StockageTableau
+    StockageTableau o-- "0..100" Reservation
+    GestionReservations o-- "0..50" Ressource
+    GestionReservations o-- "0..50" Utilisateur
+    GestionReservations o-- "*" Notification
+
+    Ressource <|-- Salle
+    Ressource <|-- Materiel
+    Reservation <|-- Emprunt
+
+    Reservation "*" --> "1" Utilisateur : demandeur
+    Reservation "*" --> "1" Ressource : concerne
+    Emprunt "*" --> "0..1" Utilisateur : technicien
+    Notification "*" --> "1" Utilisateur : destinataire
