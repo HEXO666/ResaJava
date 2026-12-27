@@ -7,6 +7,7 @@ sequenceDiagram
     participant M as :Main (menu)
     participant G as :GestionReservations
     participant ST as :StockageTableau
+    participant R as :Reservation
 
     EN->>+M: choisir « Nouvelle réservation »
     EN->>M: salle, jour, début, fin, motif, nbSemaines
@@ -16,8 +17,7 @@ sequenceDiagram
     loop pour chaque semaine i de 0 à nbSemaines - 1
         G->>G: jour_i = jour + 7 × i
         G->>G: chercherErreur(u, salle, jour_i, debut, fin, effectif)
-        create participant R as :Reservation
-        G->>R: new Reservation(u, salle, jour_i, debut, fin, effectif)
+        G->>R: «create» new Reservation(u, salle, jour_i, debut, fin, effectif)
         G->>+ST: lister()
         ST-->>-G: Reservation[]
         G->>G: estLibre(demande) (RG-01)

@@ -8,6 +8,7 @@ sequenceDiagram
     participant G as :GestionReservations
     participant S as :Salle
     participant ST as :StockageTableau
+    participant R as :Reservation
     actor A as Administrateur
 
     E->>+M: choisir « Nouvelle réservation »
@@ -27,8 +28,7 @@ sequenceDiagram
         G-->>M: false + dernierMessage = raison
         M-->>E: afficher la raison du refus
     else règles respectées
-        create participant R as :Reservation
-        G->>R: new Reservation(u, salle, jour, debut, fin, effectif)
+        G->>R: «create» new Reservation(u, salle, jour, debut, fin, effectif)
         G->>+ST: lister()
         ST-->>-G: Reservation[]
         G->>G: estLibre(demande) : chevauche() sur chaque réservation active (RG-01)

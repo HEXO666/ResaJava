@@ -10,9 +10,10 @@ sequenceDiagram
     participant G as :GestionReservations
     participant MA as :Materiel
     participant U as :Utilisateur (étudiant)
+    participant EM as :Emprunt
 
     rect rgba(200, 220, 255, 0.25)
-    Note over E,U: 1. Demande
+    Note over E,EM: 1. Demande
     E->>+M: « Emprunter du matériel » : matériel, date de sortie, date de retour prévue, motif
     M->>+G: demanderEmprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
     G->>+U: estSuspendu(jour) (RG-10)
@@ -21,16 +22,15 @@ sequenceDiagram
     G->>+MA: estReservablePar(u) : état = DISPONIBLE (RG-08)
     MA-->>-G: true
     G->>G: estLibre(demande) sur les dates demandées (RG-01)
-    create participant EM as :Emprunt
-    G->>EM: new Emprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
+    G->>EM: «create» new Emprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
     Note over EM: statut = EN_ATTENTE
     G-->>-M: true
     M-->>-E: « Demande en attente »
-    Note over E,U: Si une règle n'est pas respectée : même refus que dans la séquence 1
+    Note over E,EM: Si une règle n'est pas respectée : même refus que dans la séquence 1
     end
 
     rect rgba(200, 255, 210, 0.25)
-    Note over E,U: 2. Validation
+    Note over E,EM: 2. Validation
     A->>+M: valider la demande
     M->>+G: valider(emprunt, admin)
     G->>EM: setStatut(VALIDEE)
@@ -39,7 +39,7 @@ sequenceDiagram
     end
 
     rect rgba(255, 240, 200, 0.35)
-    Note over E,U: 3. Remise du matériel
+    Note over E,EM: 3. Remise du matériel
     T->>+M: « Enregistrer une sortie »
     M->>+G: enregistrerSortie(emprunt, technicien) (BF-31)
     G->>EM: setStatut(EN_COURS) (RG-09)
@@ -54,7 +54,7 @@ sequenceDiagram
     end
 
     rect rgba(255, 215, 215, 0.25)
-    Note over E,U: 4. Retour du matériel
+    Note over E,EM: 4. Retour du matériel
     T->>+M: « Enregistrer un retour » + état du matériel
     M->>+G: enregistrerRetour(emprunt, technicien, etatRetour) (BF-32)
     G->>EM: enregistrerRetour(aujourdhui, etatRetour)
