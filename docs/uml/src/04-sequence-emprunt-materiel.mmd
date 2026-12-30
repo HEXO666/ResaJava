@@ -6,69 +6,74 @@ sequenceDiagram
     actor E as Étudiant
     actor A as Administrateur
     actor T as Technicien
-    participant M as :Main (menu)
+    participant I as :Interface
     participant G as :GestionReservations
     participant MA as :Materiel
-    participant U as :Utilisateur (étudiant)
+    participant U as :Utilisateur
     participant EM as :Emprunt
+
+    critical §Authentification
+        Note over E,G: ¤voir sd Authentification (chaque acteur se connecte avant d'agir)
+    end
 
     rect rgba(200, 220, 255, 0.25)
     Note over E,EM: 1. Demande
-    E->>+M: « Emprunter du matériel » : matériel, date de sortie, date de retour prévue, motif
-    M->>+G: demanderEmprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
-    G->>+U: estSuspendu(jour) (RG-10)
-    U-->>-G: false
-    G->>G: compter les emprunts actifs de u : 1 maximum (RG-05)
-    G->>+MA: estReservablePar(u) : état = DISPONIBLE (RG-08)
-    MA-->>-G: true
-    G->>G: estLibre(demande) sur les dates demandées (RG-01)
-    G->>EM: «create» new Emprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
-    Note over EM: statut = EN_ATTENTE
-    G-->>-M: true
-    M-->>-E: « Demande en attente »
-    Note over E,EM: Si une règle n'est pas respectée : même refus que dans la séquence 1
+    E->>+I: demanderEmprunt(matériel, date de sortie, date de retour prévue, motif)
+    I->>+G: demanderEmprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
+    G->>EM: «create» Emprunt(u, materiel, dateSortie, dateRetourPrevue, motif)
+    critical §Vérifier disponibilité et règles
+        Note over G,EM: ¤voir sd Vérifier disponibilité et règles
+    end
+    alt une règle n'est pas respectée
+        G-->>I: refus + raison
+        I-->>E: afficher la raison du refus
+    else toutes les règles sont respectées
+        G->>EM: changerStatut(EN_ATTENTE)
+        G-->>-I: demande enregistrée
+        I-->>-E: « Demande en attente »
+    end
     end
 
     rect rgba(200, 255, 210, 0.25)
     Note over E,EM: 2. Validation
-    A->>+M: valider la demande
-    M->>+G: valider(emprunt, admin)
-    G->>EM: setStatut(VALIDEE)
-    G-->>-M: true
-    M-->>-A: « Demande traitée »
+    A->>+I: valider la demande
+    I->>+G: valider(emprunt, admin)
+    G->>EM: changerStatut(VALIDEE)
+    G-->>-I: demande traitée
+    I-->>-A: « Demande traitée »
     end
 
     rect rgba(255, 240, 200, 0.35)
     Note over E,EM: 3. Remise du matériel
-    T->>+M: « Enregistrer une sortie »
-    M->>+G: enregistrerSortie(emprunt, technicien) (BF-31)
-    G->>EM: setStatut(EN_COURS) (RG-09)
+    T->>+I: enregistrer la sortie
+    I->>+G: enregistrerSortie(emprunt, technicien) (BF-31)
+    G->>EM: changerStatut(EN_COURS) (RG-09)
     G->>MA: changerEtat(PRETE)
-    G-->>-M: true
-    M-->>-T: « Sortie enregistrée »
+    G-->>-I: sortie enregistrée
+    I-->>-T: « Sortie enregistrée »
     opt la date de retour prévue est dépassée
-        G->>+EM: estEnRetard(aujourdhui)
+        G->>+EM: estEnRetard(aujourd'hui)
         EM-->>-G: true
-        G->>EM: setStatut(EN_RETARD) (RG-09, visible dans BF-34)
+        G->>EM: changerStatut(EN_RETARD) (RG-09, visible dans BF-34)
     end
     end
 
     rect rgba(255, 215, 215, 0.25)
     Note over E,EM: 4. Retour du matériel
-    T->>+M: « Enregistrer un retour » + état du matériel
-    M->>+G: enregistrerRetour(emprunt, technicien, etatRetour) (BF-32)
-    G->>EM: enregistrerRetour(aujourdhui, etatRetour)
-    G->>EM: setStatut(TERMINEE)
+    T->>+I: enregistrer le retour + état du matériel
+    I->>+G: enregistrerRetour(emprunt, technicien, etatRetour) (BF-32)
+    G->>EM: enregistrerRetour(aujourd'hui, etatRetour)
+    G->>EM: changerStatut(TERMINEE)
     opt l'emprunt était en retard
         G->>+U: ajouterRetard()
         Note over U: au 3e retard : suspendu 7 jours (RG-10)
-        U-->>-G: nbRetards
+        U-->>-G: nombre de retards
     end
     alt matériel abîmé
         G->>MA: changerEtat(EN_PANNE) (BF-33)
     else matériel en bon état
         G->>MA: changerEtat(DISPONIBLE)
     end
-    G-->>-M: true
-    M-->>-T: « Retour enregistré »
+    G-->>-I: retour enregistré
+    I-->>-T: « Retour enregistré »
     end

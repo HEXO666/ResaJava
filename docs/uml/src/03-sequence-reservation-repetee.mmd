@@ -4,34 +4,32 @@ title: Séquence 2 — Un enseignant réserve une salle pour un TP, sur plusieur
 sequenceDiagram
     autonumber
     actor EN as Enseignant
-    participant M as :Main (menu)
+    participant I as :Interface
     participant G as :GestionReservations
-    participant ST as :StockageTableau
     participant R as :Reservation
 
-    EN->>+M: choisir « Nouvelle réservation »
-    EN->>M: salle, jour, début, fin, motif, nbSemaines
-    M->>+G: reserverRepetee(u, salle, jour, debut, fin, nbSemaines)
-    G->>G: confirmees = 0, conflits = 0
+    critical §Authentification
+        Note over EN,G: ¤voir sd Authentification
+    end
 
-    loop pour chaque semaine i de 0 à nbSemaines - 1
-        G->>G: jour_i = jour + 7 × i
-        G->>G: chercherErreur(u, salle, jour_i, debut, fin, effectif)
-        G->>R: «create» new Reservation(u, salle, jour_i, debut, fin, effectif)
-        G->>+ST: lister()
-        ST-->>-G: Reservation[]
-        G->>G: estLibre(demande) (RG-01)
+    EN->>+I: demanderReservation(salle, jour, début, fin, motif, nbSemaines)
+    I->>+G: reserverRepetee(u, salle, jour, debut, fin, motif, nbSemaines)
+
+    loop pour chaque semaine i de 1 à nbSemaines
+        G->>G: jour_i = jour + 7 × (i − 1)
+        G->>R: «create» Reservation(u, salle, jour_i, debut, fin, motif)
+        critical §Vérifier disponibilité et règles
+            Note over G,R: ¤voir sd Vérifier disponibilité et règles
+        end
         alt salle libre et règles respectées
-            G->>R: setStatut(VALIDEE) (RG-06 : enseignant validé directement)
-            G->>+ST: ajouter(demande)
-            ST-->>-G: true
-            G->>G: confirmees++
-        else créneau déjà réservé
-            G->>G: conflits++, garder jour_i dans la liste des conflits
+            G->>R: changerStatut(VALIDEE) (RG-06 : enseignant validé directement)
+            G->>G: ajouter jour_i aux semaines confirmées
+        else créneau déjà réservé ou règle non respectée
+            G->>G: ajouter jour_i aux semaines en conflit
         end
     end
 
-    G-->>-M: résultat : semaines confirmées et semaines en conflit
-    M-->>-EN: afficher les confirmations et les conflits
+    G-->>-I: semaines confirmées et semaines en conflit
+    I-->>-EN: afficher les confirmations et les conflits
 
-    Note over EN,ST: Si nbSemaines = 1, la boucle ne tourne qu'une fois :<br/>c'est une réservation simple (BF-20). La répétition est le «extend» BF-21.
+    Note over EN,R: Si nbSemaines = 1, la boucle ne tourne qu'une fois :<br/>c'est une réservation simple (BF-20). La répétition est le «extend» BF-21.

@@ -1,0 +1,25 @@
+---
+title: sd Authentification
+---
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant I as :Interface
+    participant G as :GestionReservations
+    participant UT as :Utilisateur
+
+    loop tant que l'utilisateur n'est pas connecté
+        U->>+I: saisir email et mot de passe
+        I->>+G: connecter(email, motDePasse)
+        loop pour chaque utilisateur enregistré
+            G->>+UT: seConnecter(email, motDePasse)
+            UT-->>-G: true / false
+        end
+        alt identifiants corrects et compte actif
+            G-->>I: u : Utilisateur
+            I-->>U: afficher le menu de son rôle
+        else identifiants incorrects ou compte désactivé (BF-40)
+            G-->>-I: aucun utilisateur
+            I-->>-U: « Identifiants incorrects »
+        end
+    end

@@ -1,0 +1,39 @@
+---
+title: sd Vérifier disponibilité et règles
+---
+sequenceDiagram
+    autonumber
+    participant G as :GestionReservations
+    participant UT as :Utilisateur
+    participant RS as :Ressource
+    participant R as :Reservation
+
+    G->>G: jour valide : pas dans le passé, 14 jours à l'avance au maximum (RG-03)
+    G->>G: créneau valide : heures pleines, 8 h – 19 h, du lundi au samedi (RG-02)
+
+    opt le demandeur est un étudiant
+        G->>G: durée ≤ 4 h (RG-04)
+        G->>+UT: estSuspendu(jour) (RG-10)
+        UT-->>-G: true / false
+        G->>G: 2 réservations actives et 1 emprunt actif au maximum (RG-05)
+    end
+
+    G->>+RS: estReservablePar(u) : salle ouverte, matériel DISPONIBLE (RG-08)
+    RS-->>-G: true / false
+
+    opt la ressource est une salle
+        G->>+RS: getCapacite()
+        RS-->>-G: capacité
+        G->>G: effectif ≤ capacité (RG-13)
+    end
+
+    loop pour chaque réservation active de la ressource
+        G->>+R: chevauche(demande) (RG-01)
+        R-->>-G: true / false
+    end
+
+    alt une règle n'est pas respectée
+        Note over G: résultat : refus + raison
+    else toutes les règles sont respectées
+        Note over G: résultat : accepté
+    end
